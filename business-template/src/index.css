@@ -2,152 +2,156 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Google Fonts fallback ─────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+/* ─── Fonts ────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap');
 
-/* ─── Theme Tokens ───────────────────────────────────── */
-/* Each theme maps to real color values */
-[data-theme="rose"] {
-  --brand-50:  #fff1f2;
-  --brand-100: #ffe4e6;
-  --brand-200: #fecdd3;
-  --brand-400: #fb7185;
-  --brand-600: #e11d48;
-  --brand-800: #9f1239;
-  --brand-900: #881337;
-  --accent:    #f43f5e;
-  --text-on-accent: #ffffff;
+/* ─── Brand Color Palette (extracted from Abrahamic logo) ─
+   Logo analysis:
+   — Primary:  Deep Maroon  #7A2633   (logo crown & text)
+   — Accent:   Warm Gold    #C9A050   (highlight, ornaments)
+   — Base:     Ivory Cream  #FAF5EE   (light backgrounds)
+   — Dark:     Warm Black   #1E0F0A   (text, dark sections)
+   — Mid:      Dusty Rose   #9B6060   (muted accents)
+──────────────────────────────────────────────────────────── */
+:root {
+  --maroon:       #7A2633;
+  --maroon-light: #9B3D4A;
+  --maroon-dark:  #4E1520;
+  --gold:         #C9A050;
+  --gold-light:   #DFB96A;
+  --gold-dark:    #9E7A33;
+  --cream:        #FAF5EE;
+  --cream-dark:   #F0E8DA;
+  --warm-dark:    #1E0F0A;
+  --warm-mid:     #4A2820;
+  --warm-soft:    #7A5848;
 }
 
-[data-theme="amber"] {
-  --brand-50:  #fffbeb;
-  --brand-100: #fef3c7;
-  --brand-200: #fde68a;
-  --brand-400: #fbbf24;
-  --brand-600: #d97706;
-  --brand-800: #92400e;
-  --brand-900: #78350f;
-  --accent:    #f59e0b;
-  --text-on-accent: #1c1917;
-}
-
-[data-theme="emerald"] {
-  --brand-50:  #ecfdf5;
-  --brand-100: #d1fae5;
-  --brand-200: #a7f3d0;
-  --brand-400: #34d399;
-  --brand-600: #059669;
-  --brand-800: #065f46;
-  --brand-900: #064e3b;
-  --accent:    #10b981;
-  --text-on-accent: #ffffff;
-}
-
-[data-theme="sky"] {
-  --brand-50:  #f0f9ff;
-  --brand-100: #e0f2fe;
-  --brand-200: #bae6fd;
-  --brand-400: #38bdf8;
-  --brand-600: #0284c7;
-  --brand-800: #075985;
-  --brand-900: #0c4a6e;
-  --accent:    #0ea5e9;
-  --text-on-accent: #ffffff;
-}
-
-[data-theme="violet"] {
-  --brand-50:  #f5f3ff;
-  --brand-100: #ede9fe;
-  --brand-200: #ddd6fe;
-  --brand-400: #a78bfa;
-  --brand-600: #7c3aed;
-  --brand-800: #5b21b6;
-  --brand-900: #4c1d95;
-  --accent:    #8b5cf6;
-  --text-on-accent: #ffffff;
-}
-
-[data-theme="slate"] {
-  --brand-50:  #f8fafc;
-  --brand-100: #f1f5f9;
-  --brand-200: #e2e8f0;
-  --brand-400: #94a3b8;
-  --brand-600: #475569;
-  --brand-800: #1e293b;
-  --brand-900: #0f172a;
-  --accent:    #334155;
-  --text-on-accent: #ffffff;
-}
-
-/* ─── Base ───────────────────────────────────────────── */
-* {
-  scroll-behavior: smooth;
-}
+/* ─── Base ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; scroll-behavior: smooth; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background: #fafaf9;
-  color: #1c1917;
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--warm-dark);
   -webkit-font-smoothing: antialiased;
+  font-weight: 300;
 }
 
-/* ─── Typography ─────────────────────────────────────── */
-.font-display {
-  font-family: 'Cormorant Garamond', serif;
+/* ─── Typography ────────────────────────────────────────── */
+.font-display { font-family: 'Cormorant Garamond', serif; }
+
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; }
+
+/* ─── Section Layout ──────────────────────────────────────── */
+.section-pad { @apply px-6 md:px-12 lg:px-24 py-24 md:py-32; }
+
+/* ─── Ornamental Divider ────────────────────────────────── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.ornament::after {
+  background: linear-gradient(to left, transparent, var(--gold));
 }
 
-/* ─── Utility Classes ────────────────────────────────── */
-.section-padding {
-  @apply px-6 md:px-12 lg:px-24 py-20 md:py-28;
+/* ─── Buttons ────────────────────────────────────────────── */
+.btn-maroon {
+  background: var(--maroon);
+  color: var(--cream);
+  border: 1.5px solid var(--maroon);
+  padding: 0.875rem 2rem;
+  border-radius: 0;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.35s ease;
+  display: inline-block;
 }
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--text-on-accent);
-  @apply px-7 py-3.5 rounded-full text-sm font-medium tracking-wide transition-all duration-300;
-}
-
-.btn-primary:hover {
-  filter: brightness(1.1);
+.btn-maroon:hover {
+  background: var(--maroon-dark);
+  border-color: var(--maroon-dark);
   transform: translateY(-1px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 30px rgba(122, 38, 51, 0.3);
 }
 
-.btn-outline {
-  border: 1.5px solid currentColor;
-  @apply px-7 py-3.5 rounded-full text-sm font-medium tracking-wide transition-all duration-300;
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 1.5px solid rgba(250, 245, 238, 0.5);
+  padding: 0.875rem 2rem;
+  border-radius: 0;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.35s ease;
+  display: inline-block;
+}
+.btn-ghost:hover {
+  background: rgba(250, 245, 238, 0.1);
+  border-color: var(--cream);
 }
 
-.btn-outline:hover {
-  background: var(--accent);
-  color: var(--text-on-accent);
-  border-color: var(--accent);
-  transform: translateY(-1px);
+/* ─── Section Label ─────────────────────────────────────── */
+.section-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
 }
 
-/* ─── Scroll Animations ──────────────────────────────── */
+/* ─── Scroll Reveal ──────────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(32px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
 }
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+.reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
 .reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
 
-/* ─── Grain overlay texture ──────────────────────────── */
-.grain::before {
+/* ─── Gold Divider Line ─────────────────────────────────── */
+.gold-line {
+  width: 2.5rem;
+  height: 1.5px;
+  background: var(--gold);
+  display: block;
+  margin: 1rem 0;
+}
+.gold-line-center { margin: 1rem auto; }
+
+/* ─── Cross Ornament SVG color ──────────────────────────── */
+.cross-ornament { color: var(--gold); }
+
+/* ─── Grain texture overlay ──────────────────────────────── */
+.grain::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1;
 }

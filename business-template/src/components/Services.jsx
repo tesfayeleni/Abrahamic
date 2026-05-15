@@ -2,79 +2,132 @@ import businessInfo from '../data/businessInfo'
 
 export default function Services() {
   const { services, whatsapp } = businessInfo
-  const whatsappLink = (service) =>
-    `https://wa.me/${whatsapp}?text=Hi! I'm interested in ${service}.`
+  const wa = (title) => `https://wa.me/${whatsapp}?text=Hello, I'd like to enquire about your ${title} service.`
 
   return (
-    <section id="services" className="section-padding bg-white">
+    <section id="services" className="section-pad" style={{ background: 'var(--cream)' }}>
       <div className="max-w-7xl mx-auto">
 
-        {/* Header */}
-        <div className="text-center mb-16 reveal">
-          <span
-            className="text-xs font-medium tracking-widest uppercase mb-4 block"
-            style={{ color: 'var(--accent)' }}
+        {/* Section Header */}
+        <div className="text-center mb-20 reveal">
+          <span className="section-label">What We Offer</span>
+          <h2
+            className="font-display font-light mb-4"
+            style={{ color: 'var(--warm-dark)', fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}
           >
-            What We Offer
-          </span>
-          <h2 className="font-display text-4xl md:text-6xl font-light text-stone-900 mb-4">
             Our Services
           </h2>
+          <div className="flex items-center justify-center gap-4">
+            <div className="h-px w-10" style={{ background: 'var(--gold)' }} />
+            <div className="w-1 h-1 rounded-full" style={{ background: 'var(--gold)' }} />
+            <div className="h-px w-10" style={{ background: 'var(--gold)' }} />
+          </div>
+        </div>
+
+        {/* Services — alternating large + small layout */}
+        <div className="space-y-5">
+
+          {/* First row: large card */}
           <div
-            className="w-12 h-px mx-auto"
-            style={{ background: 'var(--accent)' }}
-          />
-        </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, i) => (
-            <a
-              key={i}
-              href={whatsappLink(service.title)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`reveal reveal-delay-${(i % 4) + 1} group relative p-8 rounded-2xl border border-stone-100 bg-stone-50/50 hover:bg-white hover:shadow-xl hover:shadow-stone-200/60 transition-all duration-400 flex flex-col gap-4`}
+            className="reveal group relative overflow-hidden p-10 md:p-14 cursor-pointer transition-all duration-500 hover:shadow-2xl"
+            style={{ background: 'white', border: '1px solid rgba(201,160,80,0.15)' }}
+            onClick={() => window.open(wa(services[0].title), '_blank')}
+          >
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-4 mb-6">
+                <span className="font-display text-3xl" style={{ color: 'var(--gold)' }}>{services[0].icon}</span>
+                <div className="h-px flex-1" style={{ background: 'rgba(201,160,80,0.2)' }} />
+                <span className="text-xs tracking-widest uppercase font-light" style={{ color: 'var(--gold)' }}>
+                  {services[0].price}
+                </span>
+              </div>
+              <h3 className="font-display text-3xl md:text-4xl font-light mb-4" style={{ color: 'var(--maroon)' }}>
+                {services[0].title}
+              </h3>
+              <p className="text-base font-light leading-relaxed" style={{ color: 'var(--warm-soft)' }}>
+                {services[0].description}
+              </p>
+            </div>
+            {/* Hover arrow */}
+            <div
+              className="absolute right-10 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0 translate-x-4"
+              style={{ color: 'var(--gold)' }}
             >
-              {/* Icon */}
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+
+          {/* Second row: 2 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {services.slice(1, 3).map((s, i) => (
               <div
-                className="text-2xl w-12 h-12 flex items-center justify-center rounded-xl transition-colors duration-300"
-                style={{
-                  color: 'var(--accent)',
-                  background: 'var(--brand-50)',
-                }}
+                key={i}
+                className={`reveal reveal-delay-${i + 1} group relative overflow-hidden p-8 md:p-10 cursor-pointer transition-all duration-500 hover:shadow-xl`}
+                style={{ background: i === 0 ? 'var(--maroon)' : 'white', border: '1px solid rgba(201,160,80,0.15)' }}
+                onClick={() => window.open(wa(s.title), '_blank')}
               >
-                {service.icon}
-              </div>
-
-              {/* Text */}
-              <div className="flex-1">
-                <h3 className="font-display text-xl font-medium text-stone-900 mb-2">
-                  {service.title}
+                <div className="flex items-center gap-3 mb-5">
+                  <span className="font-display text-2xl" style={{ color: i === 0 ? 'var(--gold)' : 'var(--gold)' }}>{s.icon}</span>
+                  <div className="h-px flex-1" style={{ background: i === 0 ? 'rgba(201,160,80,0.3)' : 'rgba(201,160,80,0.2)' }} />
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-light mb-3" style={{ color: i === 0 ? 'var(--cream)' : 'var(--maroon)' }}>
+                  {s.title}
                 </h3>
-                <p className="text-stone-500 text-sm leading-relaxed font-light">
-                  {service.description}
+                <p className="text-sm font-light leading-relaxed mb-6" style={{ color: i === 0 ? 'rgba(250,245,238,0.6)' : 'var(--warm-soft)' }}>
+                  {s.description}
                 </p>
+                <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--gold)' }}>
+                  {s.price}
+                </span>
               </div>
+            ))}
+          </div>
 
-              {/* Price + CTA */}
-              <div className="flex items-center justify-between mt-2 pt-4 border-t border-stone-100">
-                <span
-                  className="text-sm font-medium"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  {service.price}
-                </span>
-                <span className="text-xs text-stone-400 group-hover:text-stone-700 transition-colors flex items-center gap-1">
-                  Book via WhatsApp
-                  <svg className="w-3 h-3 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
+          {/* Third row: 2 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {services.slice(3).map((s, i) => (
+              <div
+                key={i}
+                className={`reveal reveal-delay-${i + 1} group relative overflow-hidden p-8 md:p-10 cursor-pointer transition-all duration-500 hover:shadow-xl`}
+                style={{ background: 'white', border: '1px solid rgba(201,160,80,0.15)' }}
+                onClick={() => window.open(wa(s.title), '_blank')}
+              >
+                <div className="flex items-center gap-3 mb-5">
+                  <span className="font-display text-2xl" style={{ color: 'var(--gold)' }}>{s.icon}</span>
+                  <div className="h-px flex-1" style={{ background: 'rgba(201,160,80,0.2)' }} />
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-light mb-3" style={{ color: 'var(--maroon)' }}>
+                  {s.title}
+                </h3>
+                <p className="text-sm font-light leading-relaxed mb-6" style={{ color: 'var(--warm-soft)' }}>
+                  {s.description}
+                </p>
+                <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--gold)' }}>
+                  {s.price}
                 </span>
               </div>
-            </a>
-          ))}
+            ))}
+          </div>
+
         </div>
+
+        {/* CTA under services */}
+        <div className="text-center mt-16 reveal">
+          <p className="text-sm font-light mb-6" style={{ color: 'var(--warm-soft)' }}>
+            Every package is tailored. Let's begin with a conversation.
+          </p>
+          <a
+            href={`https://wa.me/${whatsapp}?text=Hello, I'd like to enquire about your services.`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-maroon"
+          >
+            Enquire via WhatsApp
+          </a>
+        </div>
+
       </div>
     </section>
   )

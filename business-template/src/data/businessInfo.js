@@ -1,77 +1,96 @@
 // ============================================================
-//  businessInfo.js — CHANGE THIS FILE FOR EACH NEW CLIENT
-//  Everything else (components, design) stays the same.
+//  businessInfo.js — ABRAHAMIC SPIRITUAL WEDDINGS
+//  Edit this file only when customizing for a new client.
 // ============================================================
 
 const businessInfo = {
   // ── Brand ──────────────────────────────────────────────────
-  name: "Glow Beauty Studio",
-  tagline: "Luxury beauty experience in Addis",
+  name: "Abrahamic",
+  nameAmharic: "ኀብርሃሚክ",
+  tagline: "Graceful. Sacred. Seamlessly Yours.",
   description:
-    "We bring world-class beauty services to the heart of Addis Ababa. Whether it's a bridal transformation or a Sunday self-care ritual — you deserve to glow.",
+    "A spiritual wedding planning and inbound guest management service rooted in Addis Ababa, Ethiopia. We blend sacred tradition, cultural depth, and flawless logistics so that every couple can be fully present in their most sacred moment.",
 
   // ── Contact ────────────────────────────────────────────────
-  whatsapp: "251911234567",           // Ethiopian number, no +
-  phone: "+251 91 123 4567",
-  email: "hello@glowbeauty.et",
-  address: "Bole Road, Addis Ababa",
-  instagram: "glowbeautystudio",      // without @
-  google_maps: "https://maps.google.com",
+  whatsapp: "251967222244",
+  phone: "+251 96 722 2244",
+  email: "",
+  address: "Addis Ababa, Ethiopia",
+  instagram: "",
+  google_maps: "",
 
-  // ── Theme color ────────────────────────────────────────────
-  // Options: "rose" | "amber" | "emerald" | "sky" | "violet" | "slate"
-  theme: "rose",
+  // ── Theme ──────────────────────────────────────────────────
+  theme: "abrahamic",
 
   // ── Hero ───────────────────────────────────────────────────
   hero: {
-    image: "/images/hero.jpg",        // 1920x1080 recommended
-    badge: "Est. 2021 · Addis Ababa",
-    cta_primary: "Book Appointment",
-    cta_secondary: "View Services",
+    image: "/images/hero.jpg",
+    badge: "Spiritual Wedding Planning · Addis Ababa, Ethiopia",
+    headline_light: "Where Sacred Tradition",
+    headline_italic: "Meets Timeless Elegance",
+    cta_primary: "Plan Your Wedding",
+    cta_secondary: "Explore Services",
   },
 
   // ── Services ───────────────────────────────────────────────
   services: [
     {
       icon: "✦",
-      title: "Bridal Makeup",
-      description: "Full glam for your most important day. HD makeup, trial session included.",
-      price: "From 3,500 ETB",
+      title: "Spiritual Wedding Planning",
+      description:
+        "Full coordination of sacred wedding ceremonies, weaving Ethiopian Orthodox tradition, cultural heritage, and deeply personal spiritual elements into a day that feels both divine and uniquely yours.",
+      price: "Custom Package",
     },
     {
       icon: "◈",
-      title: "Hair Styling",
-      description: "Blowouts, braids, color treatments, and everything in between.",
-      price: "From 800 ETB",
+      title: "Inbound Guest Management",
+      description:
+        "End-to-end management of international and local guest logistics — from invitations and confirmations to arrival coordination, so your loved ones arrive at ease.",
+      price: "Custom Package",
     },
     {
       icon: "◇",
-      title: "Nail Art",
-      description: "Gel, acrylic, and nail extensions with custom designs.",
-      price: "From 400 ETB",
+      title: "Ceremony Day Coordination",
+      description:
+        "On-site direction ensuring every ritual, procession, and sacred moment flows exactly as envisioned. Nothing left to chance. Everything aligned with intention.",
+      price: "From consultation",
     },
     {
       icon: "○",
-      title: "Facial & Skincare",
-      description: "Deep cleansing, brightening facials tailored to your skin type.",
-      price: "From 1,200 ETB",
+      title: "Travel & Hospitality Support",
+      description:
+        "Accommodation sourcing, airport transfers, guided cultural experiences, and concierge-level support for guests travelling to Ethiopia for your celebration.",
+      price: "Custom Package",
     },
     {
       icon: "◉",
-      title: "Lashes & Brows",
-      description: "Volume lash sets, tinting, lamination, and microblading.",
-      price: "From 600 ETB",
+      title: "Cultural & Spiritual Consultation",
+      description:
+        "Guidance from experienced advisors on ceremony structure, scriptural readings, blessings, cultural protocol, and the spiritual architecture of an Abrahamic wedding.",
+      price: "Included in full package",
+    },
+  ],
+
+  // ── Pillars (shown in Why Us strip) ───────────────────────
+  pillars: [
+    {
+      symbol: "✝",
+      title: "Spiritually Grounded",
+      text: "Every detail is arranged in alignment with sacred tradition and your personal faith.",
     },
     {
-      icon: "✧",
-      title: "Packages",
-      description: "Full-day pamper packages for brides, birthdays, and groups.",
-      price: "From 5,000 ETB",
+      symbol: "◬",
+      title: "Culturally Fluent",
+      text: "Deep roots in Ethiopian Orthodox heritage, ceremony, and hospitality.",
+    },
+    {
+      symbol: "◎",
+      title: "Seamlessly Executed",
+      text: "Professional logistics so you and your guests experience only grace — never stress.",
     },
   ],
 
   // ── Gallery ────────────────────────────────────────────────
-  // Use square or portrait images. Aim for 800x800 minimum.
   gallery: [
     "/images/gallery1.jpg",
     "/images/gallery2.jpg",
@@ -84,33 +103,36 @@ const businessInfo = {
   // ── Testimonials ───────────────────────────────────────────
   testimonials: [
     {
-      name: "Sara Tesfaye",
-      role: "Bride, March 2024",
-      text: "I cried when I saw myself in the mirror. They made me look exactly like I dreamed. Worth every birr.",
-      avatar: "/images/avatar1.jpg", // optional — remove key to use initials
+      name: "Miriam & Daniel Tadesse",
+      role: "Wedding Couple · March 2024",
+      text: "From the first consultation to the final blessing, everything was handled with such reverence and care. Our guests are still talking about how sacred and seamless the entire day felt.",
     },
     {
-      name: "Liya Bekele",
-      role: "Regular Client",
-      text: "I come every two weeks. The team knows my skin better than I do at this point. Genuinely the best in Addis.",
+      name: "Selamawit Hailu",
+      role: "Mother of the Bride",
+      text: "As a mother, I wanted to be present — not running around managing logistics. Abrahamic made that possible. Every detail was handled with grace, and I was able to simply rejoice.",
     },
     {
-      name: "Meron Hailu",
-      role: "Birthday Client",
-      text: "Booked the full-day package for my 30th birthday. My friends are still asking where I got my makeup done.",
-      avatar: "/images/avatar3.jpg",
+      name: "Pastor Yohannes Bekele",
+      role: "Officiating Minister",
+      text: "I have officiated many weddings, but rarely have I seen coordination this respectful of the ceremony's spiritual integrity. They understand that this is first a sacred occasion.",
+    },
+    {
+      name: "Thomas & Liya Girma",
+      role: "Wedding Couple · June 2024",
+      text: "Our families flew in from three continents. Every single guest was welcomed, housed, and guided with warmth. We didn't have to worry about a thing — we just got married.",
     },
   ],
 
-  // ── Stats (optional, shown in hero) ───────────────────────
+  // ── Stats ──────────────────────────────────────────────────
   stats: [
-    { value: "2,400+", label: "Happy Clients" },
-    { value: "4.9★", label: "Average Rating" },
-    { value: "3 yrs", label: "In Business" },
+    { value: "50+", label: "Weddings Blessed" },
+    { value: "300+", label: "Guests Coordinated" },
+    { value: "4.9★", label: "Client Satisfaction" },
   ],
 
-  // ── Opening Hours ──────────────────────────────────────────
-  hours: "Mon – Sat: 9am – 7pm  ·  Sunday: 10am – 5pm",
+  // ── Hours ──────────────────────────────────────────────────
+  hours: "Monday – Sunday · By appointment",
 };
 
 export default businessInfo;

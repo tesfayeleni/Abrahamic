@@ -1,40 +1,34 @@
 import { useEffect } from 'react'
 import businessInfo from './data/businessInfo'
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Services from './components/Services'
-import Gallery from './components/Gallery'
+import Navbar       from './components/Navbar'
+import Hero         from './components/Hero'
+import WhyUs        from './components/WhyUs'
+import Services     from './components/Services'
+import Gallery      from './components/Gallery'
 import Testimonials from './components/Testimonials'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import Contact      from './components/Contact'
+import Footer       from './components/Footer'
 
 export default function App() {
-  // Apply theme from businessInfo
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', businessInfo.theme || 'rose')
-    document.title = businessInfo.name
+    document.title = businessInfo.name + ' · Spiritual Weddings'
   }, [])
 
-  // Scroll reveal observer
+  // Global scroll reveal
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-          }
-        })
-      },
-      { threshold: 0.12 }
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible') }),
+      { threshold: 0.1 }
     )
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" style={{ background: 'var(--cream)' }}>
       <Navbar />
       <Hero />
+      <WhyUs />
       <Services />
       <Gallery />
       <Testimonials />
