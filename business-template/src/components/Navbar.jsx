@@ -34,12 +34,7 @@ export default function Navbar() {
 
         {/* Logo */}
         <a href="#" className="flex items-center gap-3">
-          <img
-            src="/images/logo.png"
-            alt="Abrahamic"
-            className="h-10 w-auto object-contain"
-            onError={e => e.target.style.display = 'none'}
-          />
+        
           <div className="hidden sm:block">
             <div
               className="font-display text-lg font-medium leading-none"
@@ -47,12 +42,21 @@ export default function Navbar() {
             >
               {businessInfo.name}
             </div>
-            <div
-              className="text-xs tracking-widest mt-0.5"
-              style={{ color: scrolled ? 'var(--gold)' : 'rgba(250,245,238,0.6)' }}
-            >
-              SPIRITUAL WEDDINGS
-            </div>
+              <div className="flex items-center gap-2 mt-0.5">
+                <img
+                  src="/images/logo.png"
+                  alt="logo"
+                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover ring-2 ring-[rgba(201,160,80,0.5)] shadow-md"
+                />
+                <div
+                  className="text-xs tracking-widest"
+                  style={{
+                    color: scrolled ? 'var(--gold)' : 'rgba(250,245,238,0.6)',
+                  }}
+                >
+                  SPIRITUAL WEDDINGS and INBOUND GUESTS MANAGEMENT
+                </div>
+              </div>
           </div>
         </a>
 

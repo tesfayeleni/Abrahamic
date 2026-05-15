@@ -31,11 +31,11 @@ export default function Contact() {
             >
               Get In Touch
             </span>
-            <h2 className="font-display text-4xl md:text-6xl font-light text-white mb-6 leading-tight">
+            <h2 className="font-display text-4xl md:text-6xl font-light text-[rgba(157, 0, 0, 0.85)] mb-6 leading-tight">
               Ready to<br />
               <em>book your visit?</em>
             </h2>
-            <p className="text-white/50 text-base leading-relaxed mb-10 font-light max-w-md">
+            <p className="text-[rgba(157, 0, 0, 0.85)] text-base leading-relaxed mb-10 font-light max-w-md">
               Send us a message on WhatsApp and we'll get back to you within minutes. We can't wait to see you.
             </p>
 
@@ -109,18 +109,18 @@ export default function Contact() {
                       {item.icon}
                     </div>
                     <div>
-                      <div className="text-xs text-white/30 tracking-widest uppercase mb-1">{item.label}</div>
+                      <div className="text-xs text-[rgba(157, 0, 0, 0.85)] tracking-widest uppercase mb-1">{item.label}</div>
                       {item.href ? (
                         <a
                           href={item.href}
                           target={item.href.startsWith('http') ? '_blank' : undefined}
                           rel="noopener noreferrer"
-                          className="text-white/80 hover:text-white transition-colors text-sm"
+                          className="text-[rgba(157, 0, 0, 0.85)] hover:text-white transition-colors text-sm"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <div className="text-white/80 text-sm">{item.value}</div>
+                        <div className="text-[rgba(157, 0, 0, 0.85)] text-sm">{item.value}</div>
                       )}
                     </div>
                   </div>

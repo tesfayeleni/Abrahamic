@@ -6,7 +6,7 @@
 const businessInfo = {
   // ── Brand ──────────────────────────────────────────────────
   name: "Abrahamic",
-  nameAmharic: "ኀብርሃሚክ",
+  nameAmharic: "አብርሃሚክ",
   tagline: "Graceful. Sacred. Seamlessly Yours.",
   description:
     "A spiritual wedding planning and inbound guest management service rooted in Addis Ababa, Ethiopia. We blend sacred tradition, cultural depth, and flawless logistics so that every couple can be fully present in their most sacred moment.",
@@ -97,13 +97,12 @@ const businessInfo = {
     "/images/gallery3.jpg",
     "/images/gallery4.jpg",
     "/images/gallery5.jpg",
-    "/images/gallery6.jpg",
   ],
 
   // ── Testimonials ───────────────────────────────────────────
   testimonials: [
     {
-      name: "Miriam & Daniel Tadesse",
+      name: "Miriam & Daniel",
       role: "Wedding Couple · March 2024",
       text: "From the first consultation to the final blessing, everything was handled with such reverence and care. Our guests are still talking about how sacred and seamless the entire day felt.",
     },
@@ -113,8 +112,8 @@ const businessInfo = {
       text: "As a mother, I wanted to be present — not running around managing logistics. Abrahamic made that possible. Every detail was handled with grace, and I was able to simply rejoice.",
     },
     {
-      name: "Pastor Yohannes Bekele",
-      role: "Officiating Minister",
+      name: "Kesis Yohannes Bekele",
+      role: "Niseha Abat of the couple",
       text: "I have officiated many weddings, but rarely have I seen coordination this respectful of the ceremony's spiritual integrity. They understand that this is first a sacred occasion.",
     },
     {
